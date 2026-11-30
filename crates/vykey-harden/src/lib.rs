@@ -106,9 +106,8 @@ mod platform {
         // systemd-coredump skips us. macOS gets the same from the hardened
         // runtime (codesign --options runtime, no get-task-allow).
         #[cfg(any(target_os = "linux", target_os = "android"))]
-        let _ = rustix::process::set_dumpable_behavior(
-            rustix::process::DumpableBehavior::NotDumpable,
-        );
+        let _ =
+            rustix::process::set_dumpable_behavior(rustix::process::DumpableBehavior::NotDumpable);
     }
 }
 

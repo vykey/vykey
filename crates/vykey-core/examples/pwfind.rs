@@ -17,8 +17,12 @@ use vykey_core::{Store, Vault};
 
 fn main() {
     let mut args = std::env::args().skip(1);
-    let dump = args.next().expect("usage: pwfind <dump> <vault-name> [db-path]");
-    let vault_name = args.next().expect("usage: pwfind <dump> <vault-name> [db-path]");
+    let dump = args
+        .next()
+        .expect("usage: pwfind <dump> <vault-name> [db-path]");
+    let vault_name = args
+        .next()
+        .expect("usage: pwfind <dump> <vault-name> [db-path]");
     let db_path = args
         .next()
         .map(PathBuf::from)
