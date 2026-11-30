@@ -31,6 +31,9 @@ component UnlockForm inherits VerticalLayout {
     function go() {
         if !root.busy && pw.text != "" {
             root.submit(root.current.name, pw.text);
+            // Drop the UI's copy right away; Rust keeps its own until Argon2
+            // is done.
+            pw.text = "";
         }
     }
 
@@ -224,6 +227,8 @@ component CreateForm inherits VerticalLayout {
         } else {
             root.error = "";
             root.submit(name.text, pw.text);
+            pw.text = "";
+            pw2.text = "";
         }
     }
 

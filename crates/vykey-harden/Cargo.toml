@@ -1,0 +1,27 @@
+[package]
+name = "vykey-harden"
+description = "Memory hygiene for vykey clients: a zero-on-free allocator and process hardening"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["process"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Threading",
+] }
+
+# No workspace lints: this crate is the one place allowed `unsafe` (the
+# allocator and the Windows API calls); everything else stays unsafe-free.
+[lints.clippy]
+all = { level = "warn", priority = -1 }

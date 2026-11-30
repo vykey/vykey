@@ -67,7 +67,13 @@ enum Command {
     },
 }
 
+/// Wipes freed memory: master passwords and entries pass through prompt
+/// and input buffers that are reallocated as they grow.
+#[global_allocator]
+static ALLOC: vykey_harden::ZeroingAlloc = vykey_harden::ZeroingAlloc;
+
 fn main() -> ExitCode {
+    vykey_harden::harden_process();
     match run(Cli::parse()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
