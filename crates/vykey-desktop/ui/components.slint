@@ -327,7 +327,11 @@ export component Field inherits Rectangle {
                         }
                         self.set-selection-offsets(r.cursor, r.cursor);
                     }
-                    root.prev-text = self.text;
+                    // Only masks need the previous value; keeping it would be
+                    // one more copy of a typed password.
+                    if root.mask != 0 {
+                        root.prev-text = self.text;
+                    }
                     root.edited(self.text);
                 }
             }

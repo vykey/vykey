@@ -6424,6 +6424,7 @@ dependencies = [
  "tempfile",
  "vykey-biometric",
  "vykey-core",
+ "vykey-harden",
  "zeroize",
 ]
 
@@ -6460,7 +6461,16 @@ dependencies = [
  "sys-locale",
  "vykey-biometric",
  "vykey-core",
+ "vykey-harden",
  "webbrowser",
+]
+
+[[package]]
+name = "vykey-harden"
+version = "0.1.1"
+dependencies = [
+ "rustix 1.1.6",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

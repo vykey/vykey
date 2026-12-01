@@ -3,6 +3,7 @@ resolver = "3"
 members = [
     "crates/vykey-core",
     "crates/vykey-biometric",
+    "crates/vykey-harden",
     "crates/vykey-desktop",
     "crates/vykey-cli",
     "crates/vykey-sync-proto",
@@ -20,6 +21,7 @@ authors = ["stickpro"]
 [workspace.dependencies]
 vykey-core = { path = "crates/vykey-core" }
 vykey-biometric = { path = "crates/vykey-biometric" }
+vykey-harden = { path = "crates/vykey-harden" }
 vykey-sync-proto = { path = "crates/vykey-sync-proto" }
 
 [workspace.lints.rust]

@@ -108,8 +108,11 @@ jobs:
 
           # Ad-hoc signature (no Apple Developer ID yet): enough to launch
           # on Apple Silicon; Gatekeeper still asks on first open.
-          codesign --force --deep --sign - "$app"
-          codesign --force --sign - "$out/vy"
+          # Hardened runtime without get-task-allow: other processes of the
+          # user cannot attach to vykey or read its memory (task_for_pid),
+          # and DYLD_INSERT_LIBRARIES is ignored.
+          codesign --force --deep --options runtime --sign - "$app"
+          codesign --force --options runtime --sign - "$out/vy"
 
           # Disk image: a Finder window with the app, an arrow and an
           # Applications link to drag it onto, plus `vy`, LICENSE and README

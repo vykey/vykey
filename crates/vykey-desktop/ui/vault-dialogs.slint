@@ -123,6 +123,10 @@ export component ChangePasswordModal inherits Modal {
         } else {
             root.error = "";
             root.confirm(current.text, new.text);
+            // No copies of either password left in the UI.
+            current.text = "";
+            new.text = "";
+            repeat.text = "";
         }
     }
 
@@ -223,6 +227,7 @@ export component DeleteVaultModal inherits Modal {
     function submit() {
         if !root.busy && pw.text != "" {
             root.confirm(pw.text);
+            pw.text = "";
         }
     }
 

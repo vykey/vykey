@@ -133,6 +133,79 @@ pub fn draw(f: &mut Frame, app: &mut App) {
     }
 }
 
+/// The app icon (a V with a keyhole) in ASCII art; the characters shade it
+/// from light (`+`, top left) to dark (`%`, bottom), see [`logo_color`].
+const LOGO: [&str; 23] = [
+    " +++++++++++++++              ####*********** ",
+    "+++++++++++++++++            ########*********",
+    "++++++++++++++++++          ############******",
+    "++++++++++++++++***        ###############***#",
+    "  +++++++++++******        ################*  ",
+    "  ++*****++*********      %%###########%%%%#  ",
+    "   ++****************    %%%%%%####%%%%%###   ",
+    "    +*****###*********  %%%%%%%%%%%%%%####    ",
+    "     ******###******      %%%%%%%%%%%####     ",
+    "      *****####***#        %%%%%%%%%%###      ",
+    "       ****######**        %%%%%%%%%###       ",
+    "        ***########        %%%%%%%%%##        ",
+    "         *###########    %%%%%%%%%%%#         ",
+    "         ########%###    %%%%%%%%%%%          ",
+    "          #######%%%#    %%%%%%%%%%           ",
+    "           #####%%%%      %%%%%%%%            ",
+    "            ###%%%%        %%%%%%             ",
+    "             ##%%%%        %%%%%%             ",
+    "              %%%%%        %%%%%              ",
+    "               %%%%%%%%%%%%%%%                ",
+    "                %%%%%%%%%%%%%%                ",
+    "                 %%%%%%%%%%%                  ",
+    "                   %%%%%%%                    ",
+];
+/// Width of [`LOGO`] in columns.
+const LOGO_WIDTH: u16 = 46;
+/// Logo rows plus the blank line under it.
+const LOGO_HEIGHT: u16 = LOGO.len() as u16 + 1;
+
+/// Colour of a shading character of [`LOGO`]: the icon's glossy violet
+/// gradient in 256-colour indices (#afafff, #af87ff, #8787ff, #875fff).
+fn logo_color(c: char) -> Color {
+    match c {
+        '+' => Color::Indexed(147),
+        '*' => Color::Indexed(141),
+        '#' => Color::Indexed(105),
+        _ => ACCENT,
+    }
+}
+
+/// The app icon, one span per run of the same character.
+fn logo() -> Vec<Line<'static>> {
+    let mut lines: Vec<Line<'static>> = LOGO
+        .iter()
+        .map(|row| {
+            let mut spans = Vec::new();
+            let mut run = String::new();
+            let mut prev = None;
+            for c in row.chars() {
+                if prev.is_some_and(|p| p != c) {
+                    spans.push(logo_span(std::mem::take(&mut run), prev));
+                }
+                run.push(c);
+                prev = Some(c);
+            }
+            spans.push(logo_span(run, prev));
+            Line::from(spans)
+        })
+        .collect();
+    lines.push(Line::raw(""));
+    lines
+}
+
+fn logo_span(run: String, c: Option<char>) -> Span<'static> {
+    match c {
+        Some(' ') | None => Span::raw(run),
+        Some(c) => Span::styled(run, Style::new().fg(logo_color(c))),
+    }
+}
+
 fn header(subtitle: &str) -> Vec<Line<'static>> {
     vec![
         Line::from(vec![
@@ -202,17 +275,28 @@ fn draw_unlock(f: &mut Frame, area: Rect, s: &UnlockScreen, app: &App) {
     let box_h = rows as u16 + 2;
     // Title, hints and error are centred over a column wider than the box,
     // so long hint lines still fit (as in the Go TUI).
-    let column = centered(area, 64, box_h + 6);
+    // The logo only when the terminal has room for it next to the box.
+    let show_logo = area.width >= LOGO_WIDTH && area.height >= box_h + 6 + LOGO_HEIGHT;
+    let logo_h = if show_logo { LOGO_HEIGHT } else { 0 };
+    let column = centered(area, 64, box_h + 6 + logo_h);
     let [head, body, help, err] = Layout::vertical([
-        Constraint::Length(2),
+        Constraint::Length(2 + logo_h),
         Constraint::Length(box_h),
         Constraint::Length(1),
         Constraint::Min(1),
     ])
     .areas(column);
     let body = centered(body, 40, box_h);
+    let head_lines = if show_logo {
+        let mut lines = logo();
+        lines.push(Line::styled("Vault Your Keys", hint()));
+        lines.push(Line::raw(""));
+        lines
+    } else {
+        header("Vault Your Keys")
+    };
     f.render_widget(
-        Paragraph::new(header("Vault Your Keys")).alignment(Alignment::Center),
+        Paragraph::new(head_lines).alignment(Alignment::Center),
         head,
     );
     let block = Block::bordered()
