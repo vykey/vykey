@@ -38,13 +38,15 @@ jobs:
         run: bash .github/scripts/version.sh >> "$GITHUB_OUTPUT"
 
       - name: Build
-        run: cargo build --release --locked -p vykey-desktop -p vykey-cli
+        run: cargo build --release --locked -p vykey-desktop -p vykey-cli -p vykey-proxy
 
       - name: Package
         run: |
           name=vykey-${{ steps.version.outputs.version }}-linux-x86_64
           mkdir -p "dist/$name"
-          cp target/release/vykey target/release/vy LICENSE README.md "dist/$name/"
+          # vykey-proxy next to vykey: the browser extension's native host.
+          cp target/release/vykey target/release/vy target/release/vykey-proxy \
+            LICENSE README.md "dist/$name/"
           tar -C dist -czf "dist/$name.tar.gz" "$name"
 
       - uses: actions/upload-artifact@v4
@@ -72,7 +74,7 @@ jobs:
       - name: Build (Apple Silicon and Intel)
         run: |
           for target in aarch64-apple-darwin x86_64-apple-darwin; do
-            cargo build --release --locked -p vykey-desktop -p vykey-cli --target "$target"
+            cargo build --release --locked -p vykey-desktop -p vykey-cli -p vykey-proxy --target "$target"
           done
 
       - name: Package
@@ -84,7 +86,9 @@ jobs:
           mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 
           # Universal binaries: one file for both architectures.
-          for bin in vykey vy; do
+          # vykey-proxy (the browser extension's native host) lives next to
+          # vykey inside the bundle, where vykey looks for it.
+          for bin in vykey vykey-proxy vy; do
             dest=$app/Contents/MacOS/$bin
             [ "$bin" = vy ] && dest=$out/vy
             lipo -create -output "$dest" \
@@ -153,20 +157,64 @@ jobs:
         run: bash .github/scripts/version.sh >> "$GITHUB_OUTPUT"
 
       - name: Build
-        run: cargo build --release --locked -p vykey-desktop -p vykey-cli
+        run: cargo build --release --locked -p vykey-desktop -p vykey-cli -p vykey-proxy
 
       - name: Package
         shell: pwsh
         run: |
           $name = "vykey-${{ steps.version.outputs.version }}-windows-x86_64"
           New-Item -ItemType Directory -Force "dist/$name" | Out-Null
-          Copy-Item target/release/vykey.exe, target/release/vy.exe, LICENSE, README.md "dist/$name/"
+          Copy-Item target/release/vykey.exe, target/release/vy.exe, target/release/vykey-proxy.exe, LICENSE, README.md "dist/$name/"
           Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip"
 
       - uses: actions/upload-artifact@v4
         with:
           name: windows
           path: dist/*.zip
+          if-no-files-found: error
+
+  extension:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: browser-extension
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: browser-extension/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: browser-extension/pnpm-lock.yaml
+
+      - name: Version
+        id: version
+        shell: bash
+        working-directory: .
+        run: bash .github/scripts/version.sh >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run check
+          pnpm test
+          pnpm run build
+
+      - name: Package
+        run: |
+          version=${{ steps.version.outputs.version }}
+          for target in chrome firefox; do
+            (cd "dist/$target" && zip -qr "../../vykey-extension-$version-$target.zip" .)
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension
+          path: browser-extension/*.zip
           if-no-files-found: error
 
   server-linux:
@@ -231,7 +279,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [linux, macos, windows, server-linux]
+    needs: [linux, macos, windows, extension, server-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write

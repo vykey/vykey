@@ -36,6 +36,12 @@ pub struct Settings {
     /// for a limited time (see `vykey_biometric`); this only says to keep
     /// them after each password unlock.
     pub fingerprint_vaults: Vec<String>,
+    /// Answer the vykey browser extension (see the vykey-bridge crate).
+    pub browser_integration: bool,
+    /// Let the extension unlock a vault with its master password, typed in
+    /// the extension's toolbar popup. Off by default: the password then
+    /// passes through the browser's memory.
+    pub browser_password_unlock: bool,
 }
 
 impl Default for Settings {
@@ -45,6 +51,8 @@ impl Default for Settings {
             language: None,
             lock_timeout: DEFAULT_LOCK_TIMEOUT.as_secs(),
             fingerprint_vaults: Vec::new(),
+            browser_integration: false,
+            browser_password_unlock: false,
         }
     }
 }
@@ -152,6 +160,8 @@ mod tests {
             language: Some("ru".into()),
             lock_timeout: 900,
             fingerprint_vaults: vec!["v1".into()],
+            browser_integration: true,
+            browser_password_unlock: false,
         };
         s.save(&path).unwrap();
         assert_eq!(Settings::load(&path), s);

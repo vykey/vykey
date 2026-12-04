@@ -3,15 +3,17 @@ resolver = "3"
 members = [
     "crates/vykey-core",
     "crates/vykey-biometric",
+    "crates/vykey-bridge",
     "crates/vykey-harden",
     "crates/vykey-desktop",
     "crates/vykey-cli",
+    "crates/vykey-proxy",
     "crates/vykey-sync-proto",
     "crates/vykey-server",
 ]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT"
@@ -21,6 +23,7 @@ authors = ["stickpro"]
 [workspace.dependencies]
 vykey-core = { path = "crates/vykey-core" }
 vykey-biometric = { path = "crates/vykey-biometric" }
+vykey-bridge = { path = "crates/vykey-bridge" }
 vykey-harden = { path = "crates/vykey-harden" }
 vykey-sync-proto = { path = "crates/vykey-sync-proto" }
 

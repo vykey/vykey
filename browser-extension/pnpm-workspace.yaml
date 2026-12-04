@@ -1,0 +1,4 @@
+# esbuild's postinstall picks its native binary for this platform; pnpm
+# runs no dependency's install script unless it is allowed here.
+allowBuilds:
+  esbuild: true

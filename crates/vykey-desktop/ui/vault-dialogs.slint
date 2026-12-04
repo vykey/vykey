@@ -450,3 +450,47 @@ export component DeleteFolderModal inherits Modal {
         }
     }
 }
+
+// A browser extension asks to be paired (see browser.rs). Both sides show
+// the same code if no one sits between them.
+export component PairBrowserModal inherits Modal {
+    in property <string> browser-name;
+    in property <string> code;
+    callback answer(bool);
+
+    card-width: 420px;
+
+    DialogHeader {
+        title: @tr("Connect browser?");
+        close => { root.answer(false); }
+    }
+    Text {
+        text: @tr("“{0}” asks to fill passwords from vykey. Connect only if the extension shows the same code:", root.browser-name);
+        wrap: word-wrap;
+        font-size: 13px;
+        color: Theme.text-secondary;
+    }
+    Text {
+        text: root.code;
+        horizontal-alignment: center;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: Theme.text-primary;
+    }
+    HorizontalLayout {
+        alignment: end;
+        spacing: 10px;
+        padding-top: 6px;
+
+        SecondaryButton {
+            text: @tr("Cancel");
+            clicked => { root.answer(false); }
+        }
+        PrimaryButton {
+            text: @tr("Connect");
+            pad-y: 10px;
+            clicked => { root.answer(true); }
+        }
+    }
+}

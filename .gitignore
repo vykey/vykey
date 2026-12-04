@@ -4,3 +4,4 @@
 *.db-wal
 !/testdata/*.db
 *.redb
+/testdata/demo.db
