@@ -5,12 +5,12 @@ import { Theme, Icons } from "theme.slint";
 import { Backend, Icon, MaskResult, FolderItem, FolderPalette } from "components.slint";
 import { UnlockScreen, VaultItem } from "unlock.slint";
 import { Sidebar, Page } from "sidebar.slint";
-import { SettingsMain } from "settings.slint";
+import { SettingsMain, BrowserClient } from "settings.slint";
 import { Tr } from "i18n.slint";
 import { VaultMain, EntryItem, EntryDetail, DeleteFx } from "vault.slint";
 import { EntryFormModal, ConfirmDeleteModal, EntryForm } from "entry-form.slint";
 import { SecurityMain, SecurityStats, Issue } from "security.slint";
-import { RenameVaultModal, ChangePasswordModal, DeleteVaultModal, FolderModal, DeleteFolderModal } from "vault-dialogs.slint";
+import { RenameVaultModal, ChangePasswordModal, DeleteVaultModal, FolderModal, DeleteFolderModal, PairBrowserModal } from "vault-dialogs.slint";
 import { SyncSetupModal } from "sync.slint";
 
 export { Tr, Backend, DeleteFx, MaskResult, Theme, VaultItem, EntryItem, EntryDetail, EntryForm, SecurityStats, Issue, Page, FolderItem, FolderPalette }
@@ -107,9 +107,24 @@ export component AppWindow inherits Window {
     callback sync-copy-token();
     callback sync-disconnect();
     callback sync-dialog-done();
+
+    // Browser extension (see browser.rs).
+    in property <bool> browser-enabled;
+    in property <[BrowserClient]> browser-clients;
+    callback set-browser(bool);
+    callback forget-browser(string);
+    in property <bool> browser-password;
+    callback set-browser-password(bool);
+    // Pairing dialog of a browser asking to connect.
+    in property <bool> pair-open;
+    in property <string> pair-name;
+    in property <string> pair-code;
+    callback pair-answer(bool);
     callback select-filter(int);
     callback select-folder(string);
     callback toggle-favorite(string);
+    // Copies all fields of a login (username, password, site, 2FA secret).
+    callback copy-entry(string);
     callback move-to-folder(string /* entry id */, string /* folder id */);
     // kind for a new entry (0 login, 1 card, 2 note)
     callback new-entry(int);
@@ -264,6 +279,7 @@ export component AppWindow inherits Window {
                 select(id) => { root.select(id); }
                 add => { root.new-entry(root.filter == 2 ? 1 : root.filter == 3 ? 2 : 0); }
                 toggle-favorite(id) => { root.toggle-favorite(id); }
+                copy-all(id) => { root.copy-entry(id); }
                 edit(id) => { root.open-form(id); }
                 delete(id) => { root.request-delete(id); }
                 toggle-sort => { root.toggle-sort(); }
@@ -304,6 +320,12 @@ export component AppWindow inherits Window {
                 sync-now => { root.sync-now(); }
                 sync-copy-token => { root.sync-copy-token(); }
                 sync-disconnect => { root.sync-disconnect(); }
+                browser-enabled: root.browser-enabled;
+                browser-clients: root.browser-clients;
+                set-browser(on) => { root.set-browser(on); }
+                browser-password: root.browser-password;
+                set-browser-password(on) => { root.set-browser-password(on); }
+                forget-browser(id) => { root.forget-browser(id); }
             }
         }
 
@@ -376,6 +398,13 @@ export component AppWindow inherits Window {
             entry-count: root.folder-delete-count;
             confirm => { root.confirm-delete-folder(); }
             cancel => { root.folder-dialog = 0; }
+        }
+
+        // Above every other dialog, also on the unlock screen.
+        if root.pair-open: PairBrowserModal {
+            browser-name: root.pair-name;
+            code: root.pair-code;
+            answer(ok) => { root.pair-answer(ok); }
         }
 
         // Toast: copy confirmation and other short notices.

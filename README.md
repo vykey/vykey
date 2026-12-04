@@ -64,6 +64,9 @@ show up as file names. Corrections welcome.</sub>
 - Auto-lock on inactivity (5 min by default), clipboard auto-clear after 30 s
 - Fingerprint unlock on Linux (fprintd), opt-in per vault — see below
 - Terminal client `vy`: full-screen TUI and Bitwarden CSV import
+- Browser extension for Chrome, Edge, Brave, Vivaldi and Firefox: fills
+  logins from the desktop app, end-to-end encrypted, only on matching sites
+  — see [docs/browser-extension.md](docs/browser-extension.md)
 - Sync between devices through a zero-knowledge server (`vykey-server`):
   anonymous accounts, only encrypted data leaves the device
 
@@ -95,6 +98,10 @@ crates/vykey-core      vault format, crypto, storage, TOTP, audit (no UI)
 crates/vykey-biometric fingerprint unlock: fprintd + kernel keyring (Linux)
 crates/vykey-desktop   Slint desktop app, binary `vykey` (ui/, src/, translations/)
 crates/vykey-cli       terminal client, binary `vy` (ratatui)
+crates/vykey-bridge    browser extension protocol, encryption, pairing, host registration
+crates/vykey-proxy     native messaging host of the extension, binary `vykey-proxy`
+crates/vykey-harden    zero-on-free allocator and process hardening of the clients
+browser-extension/     the browser extension (TypeScript, pnpm)
 crates/vykey-sync-proto wire types of the sync protocol (client and server)
 crates/vykey-server    sync server, binary `vykey-server`
 docs/                  vault format and sync protocol specs
@@ -109,6 +116,7 @@ testdata/              fixture databases created by the Go app
 cargo run -p vykey-desktop             # debug
 cargo build -p vykey-desktop --release # → target/release/vykey
 cargo build -p vykey-cli --release     # → target/release/vy
+cargo build -p vykey-proxy --release   # → target/release/vykey-proxy (browser extension host)
 cargo build -p vykey-server --release  # → target/release/vykey-server
 cargo test --workspace
 ```
@@ -274,6 +282,15 @@ crates/vykey-biometric  fingerprint unlock (fprintd + kernel keyring)
 cargo run -p vykey-desktop
 cargo test --workspace
 ```
+
+`cargo run -p vykey-core --example demo_db` builds a demo database,
+`testdata/demo.db` (not committed), for trying the apps and taking
+screenshots: vaults "Personal" and "Work" (master password `demo`) with
+folders, favourites, logins of popular services with 2FA, cards, notes, and
+weak, reused and stale passwords for the security report. All data is made
+up. Open it with `VYKEY_DB_PATH=testdata/demo.db cargo run -p vykey-desktop`
+(or `vy --db testdata/demo.db`). Card expiry and stale passwords are
+relative to the day it was built.
 
 Build details, CI checks and how to add a translation are in
 [docs/development.md](docs/development.md); the file format is in

@@ -1,0 +1,132 @@
+{
+  "extName": {
+    "message": "vykey"
+  },
+  "extDescription": {
+    "message": "Fill passwords from the vykey desktop app"
+  },
+  "commandFill": {
+    "message": "Fill the login for this page"
+  },
+  "fillWithVykey": {
+    "message": "Fill with vykey"
+  },
+  "stateLocked": {
+    "message": "vykey is locked"
+  },
+  "stateNotPaired": {
+    "message": "This browser is not connected to vykey yet"
+  },
+  "stateNotRunning": {
+    "message": "vykey is not running. Start it and try again"
+  },
+  "stateDisabled": {
+    "message": "Turn on “Browser extension” in vykey settings"
+  },
+  "stateError": {
+    "message": "Something went wrong. Try again"
+  },
+  "noLogins": {
+    "message": "No logins for this page"
+  },
+  "noLoginsFor": {
+    "message": "No logins for $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "connect": {
+    "message": "Connect"
+  },
+  "copyTotp": {
+    "message": "Copy 2FA code"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "fill": {
+    "message": "Fill"
+  },
+  "noUsername": {
+    "message": "(no username)"
+  },
+  "popupHint": {
+    "message": "Click a login to fill it, or focus a field and use the vykey icon"
+  },
+  "pairTitle": {
+    "message": "Connect to vykey"
+  },
+  "pairIntro": {
+    "message": "The extension fills passwords from the vykey app on this computer. Start vykey, turn on “Browser extension” in its settings, then connect."
+  },
+  "pairStart": {
+    "message": "Connect"
+  },
+  "pairCompare": {
+    "message": "vykey asks you to confirm. Click “Connect” there only if it shows the same code:"
+  },
+  "pairWaiting": {
+    "message": "Waiting for your answer in vykey…"
+  },
+  "pairDone": {
+    "message": "Connected. You can close this tab"
+  },
+  "pairDenied": {
+    "message": "Declined in vykey"
+  },
+  "pairBusy": {
+    "message": "vykey is already showing another connection request"
+  },
+  "pairAgain": {
+    "message": "Try again"
+  },
+  "lockedVault": {
+    "message": "“$VAULT$” is locked",
+    "placeholders": {
+      "vault": {
+        "content": "$1"
+      }
+    }
+  },
+  "unlockFingerprint": {
+    "message": "Unlock with fingerprint"
+  },
+  "touchReader": {
+    "message": "Touch the fingerprint reader"
+  },
+  "openApp": {
+    "message": "Open vykey"
+  },
+  "masterPassword": {
+    "message": "Master password"
+  },
+  "unlockButton": {
+    "message": "Unlock"
+  },
+  "unlocking": {
+    "message": "Unlocking…"
+  },
+  "wrongPassword": {
+    "message": "Wrong master password"
+  },
+  "tooManyAttempts": {
+    "message": "Too many attempts. Wait a little and try again"
+  },
+  "notAllowed": {
+    "message": "Unlocking from the browser is off in vykey settings"
+  },
+  "passwordInPopup": {
+    "message": "Or type the master password: click the vykey button in the toolbar"
+  },
+  "showPassword": {
+    "message": "Show password"
+  },
+  "or": {
+    "message": "or"
+  },
+  "vaultLocked": {
+    "message": "Vault is locked"
+  }
+}

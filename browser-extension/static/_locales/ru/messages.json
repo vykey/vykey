@@ -1,0 +1,132 @@
+{
+  "extName": {
+    "message": "vykey"
+  },
+  "extDescription": {
+    "message": "Подставляет пароли из приложения vykey"
+  },
+  "commandFill": {
+    "message": "Заполнить логин на этой странице"
+  },
+  "fillWithVykey": {
+    "message": "Заполнить из vykey"
+  },
+  "stateLocked": {
+    "message": "vykey заблокирован"
+  },
+  "stateNotPaired": {
+    "message": "Этот браузер ещё не подключён к vykey"
+  },
+  "stateNotRunning": {
+    "message": "vykey не запущен. Запустите его и попробуйте ещё раз"
+  },
+  "stateDisabled": {
+    "message": "Включите «Расширение для браузера» в настройках vykey"
+  },
+  "stateError": {
+    "message": "Что-то пошло не так. Попробуйте ещё раз"
+  },
+  "noLogins": {
+    "message": "Для этой страницы нет логинов"
+  },
+  "noLoginsFor": {
+    "message": "Для $SITE$ нет логинов",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "connect": {
+    "message": "Подключить"
+  },
+  "copyTotp": {
+    "message": "Скопировать код 2FA"
+  },
+  "copied": {
+    "message": "Скопировано"
+  },
+  "fill": {
+    "message": "Заполнить"
+  },
+  "noUsername": {
+    "message": "(без логина)"
+  },
+  "popupHint": {
+    "message": "Нажмите на логин, чтобы заполнить его, или встаньте в поле и нажмите значок vykey"
+  },
+  "pairTitle": {
+    "message": "Подключение к vykey"
+  },
+  "pairIntro": {
+    "message": "Расширение подставляет пароли из приложения vykey на этом компьютере. Запустите vykey, включите в настройках «Расширение для браузера» и подключитесь."
+  },
+  "pairStart": {
+    "message": "Подключить"
+  },
+  "pairCompare": {
+    "message": "vykey попросит подтверждения. Нажмите там «Подключить», только если код совпадает:"
+  },
+  "pairWaiting": {
+    "message": "Ждём вашего ответа в vykey…"
+  },
+  "pairDone": {
+    "message": "Подключено. Эту вкладку можно закрыть"
+  },
+  "pairDenied": {
+    "message": "Отклонено в vykey"
+  },
+  "pairBusy": {
+    "message": "vykey уже показывает другой запрос на подключение"
+  },
+  "pairAgain": {
+    "message": "Попробовать снова"
+  },
+  "lockedVault": {
+    "message": "«$VAULT$» заблокировано",
+    "placeholders": {
+      "vault": {
+        "content": "$1"
+      }
+    }
+  },
+  "unlockFingerprint": {
+    "message": "Разблокировать отпечатком"
+  },
+  "touchReader": {
+    "message": "Приложите палец к сканеру"
+  },
+  "openApp": {
+    "message": "Открыть vykey"
+  },
+  "masterPassword": {
+    "message": "Мастер-пароль"
+  },
+  "unlockButton": {
+    "message": "Разблокировать"
+  },
+  "unlocking": {
+    "message": "Разблокировка…"
+  },
+  "wrongPassword": {
+    "message": "Неверный мастер-пароль"
+  },
+  "tooManyAttempts": {
+    "message": "Слишком много попыток. Подождите немного и попробуйте снова"
+  },
+  "notAllowed": {
+    "message": "Разблокировка из браузера выключена в настройках vykey"
+  },
+  "passwordInPopup": {
+    "message": "Или введите мастер-пароль: нажмите кнопку vykey на панели браузера"
+  },
+  "showPassword": {
+    "message": "Показать пароль"
+  },
+  "or": {
+    "message": "или"
+  },
+  "vaultLocked": {
+    "message": "Хранилище заблокировано"
+  }
+}

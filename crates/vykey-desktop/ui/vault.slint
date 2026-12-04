@@ -530,6 +530,7 @@ export component VaultMain inherits VerticalLayout {
     callback move-to-folder(string /* entry id */, string /* folder id */);
     callback add();
     callback toggle-favorite(string);
+    callback copy-all(string);
 
     // Card secrets are revealed one by one and hidden again on selection.
     property <bool> number-revealed;
@@ -724,6 +725,16 @@ export component VaultMain inherits VerticalLayout {
                             font-size: 13px;
                             color: Theme.text-secondary;
                         }
+                    }
+                }
+
+                // Copy all fields of a login as one text
+                if root.detail.kind == Kind.login && (root.detail.username != "" || root.detail.password != "" || root.detail.url != "" || root.detail.has-totp): VerticalLayout {
+                    alignment: center;
+                    SquareButton {
+                        icon: Icons.copy;
+                        label: @tr("Copy all fields");
+                        clicked => { root.copy-all(root.detail.id); }
                     }
                 }
 

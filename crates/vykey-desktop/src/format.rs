@@ -244,9 +244,51 @@ pub fn mask_input(mask: Mask, text: &str, cursor: usize, prev: &str) -> (String,
     (out, pos)
 }
 
+/// A login's fields as text for "copy all fields", one `Label: value` line
+/// each; empty fields are left out. The labels stay English so the text
+/// reads the same whatever the UI language.
+pub fn login_summary(e: &vykey_core::Entry) -> String {
+    [
+        ("Login", &e.username),
+        ("Password", &e.password),
+        ("Site", &e.url),
+        ("2fa secret", &e.totp_secret),
+    ]
+    .into_iter()
+    .filter_map(|(label, value)| {
+        value
+            .as_deref()
+            .filter(|v| !v.is_empty())
+            .map(|v| format!("{label}: {v}"))
+    })
+    .collect::<Vec<_>>()
+    .join("\n")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn login_summary_skips_empty_fields() {
+        // `Entry` wipes itself on drop, so no struct-update syntax.
+        let mut e = vykey_core::Entry::default();
+        e.username = Some("me@mail.ru".into());
+        e.password = Some("hunter2".into());
+        e.url = Some("https://github.com/login".into());
+        e.totp_secret = Some("JBSWY3DPEHPK3PXP".into());
+        assert_eq!(
+            login_summary(&e),
+            "Login: me@mail.ru\nPassword: hunter2\nSite: https://github.com/login\n\
+             2fa secret: JBSWY3DPEHPK3PXP"
+        );
+        e.username = Some(String::new());
+        e.totp_secret = None;
+        assert_eq!(
+            login_summary(&e),
+            "Password: hunter2\nSite: https://github.com/login"
+        );
+    }
 
     #[test]
     fn text_helpers() {

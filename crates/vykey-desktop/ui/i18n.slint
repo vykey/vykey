@@ -38,6 +38,19 @@ export global Tr {
     public pure function copy-failed() -> string { @tr("Could not copy") }
     public pure function settings-save-failed() -> string { @tr("Could not save settings") }
 
+    // ---- browser extension ----
+    public pure function browser-on() -> string { @tr("Browser extension turned on") }
+    public pure function browser-off() -> string { @tr("Browser extension turned off") }
+    public pure function browser-no-proxy() -> string {
+        @tr("vykey-proxy was not found next to vykey; reinstall the app")
+    }
+    public pure function browser-in-use() -> string { @tr("Another running vykey already serves the browser") }
+    public pure function browser-failed(details: string) -> string {
+        @tr("Could not turn on the browser extension: {0}", details)
+    }
+    public pure function browser-connected(name: string) -> string { @tr("{0} connected", name) }
+    public pure function browser-forgotten(name: string) -> string { @tr("{0} disconnected", name) }
+
     // ---- sync ----
     public pure function sync-cloud() -> string { @tr("vykey Cloud") }
     public pure function sync-fetching(server: string) -> string { @tr("Fetching your vaults from {0}…", server) }

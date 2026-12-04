@@ -487,6 +487,9 @@ msgstr "Скопировать PIN"
 msgid "Copy username"
 msgstr "Скопировать логин"
 
+msgid "Copy all fields"
+msgstr "Скопировать все поля"
+
 msgid "Copy cardholder name"
 msgstr "Скопировать имя держателя"
 
@@ -1138,3 +1141,54 @@ msgstr "Загружаем ваши хранилища из {0}…"
 
 msgid "This account has no vaults yet: create the first one above"
 msgstr "В этом аккаунте пока нет хранилищ: создайте первое выше"
+
+msgid "Browser extension turned on"
+msgstr "Расширение для браузера включено"
+
+msgid "Browser extension turned off"
+msgstr "Расширение для браузера выключено"
+
+msgid "vykey-proxy was not found next to vykey; reinstall the app"
+msgstr "Рядом с vykey не найден vykey-proxy — переустановите приложение"
+
+msgid "Another running vykey already serves the browser"
+msgstr "Браузер уже обслуживает другой запущенный vykey"
+
+msgid "Could not turn on the browser extension: {0}"
+msgstr "Не удалось включить расширение для браузера: {0}"
+
+msgid "{0} connected"
+msgstr "{0}: подключён"
+
+msgid "{0} disconnected"
+msgstr "{0}: отключён"
+
+msgid "BROWSER"
+msgstr "БРАУЗЕР"
+
+msgid "Browser extension"
+msgstr "Расширение для браузера"
+
+msgid "Fill passwords in Chrome, Firefox, Edge and Brave with the vykey extension"
+msgstr "Подставлять пароли в Chrome, Firefox, Edge и Brave через расширение vykey"
+
+msgid "No browsers connected"
+msgstr "Браузеры не подключены"
+
+msgid "Install the extension and click “Connect” in it; vykey asks you to confirm"
+msgstr "Установите расширение и нажмите в нём «Подключить» — vykey попросит подтвердить"
+
+msgid "Connected: fills passwords of the open vault on matching sites"
+msgstr "Подключён: подставляет пароли открытого хранилища на подходящих сайтах"
+
+msgid "Connect browser?"
+msgstr "Подключить браузер?"
+
+msgid "“{0}” asks to fill passwords from vykey. Connect only if the extension shows the same code:"
+msgstr "«{0}» просит доступ к паролям vykey. Подключайте, только если расширение показывает тот же код:"
+
+msgid "Unlock from the browser"
+msgstr "Разблокировка из браузера"
+
+msgid "Allow typing the master password in the extension's toolbar popup. Off: unlock in vykey or with a fingerprint"
+msgstr "Разрешить вводить мастер-пароль в окне расширения на панели браузера. Если выключено — разблокировка в vykey или отпечатком"

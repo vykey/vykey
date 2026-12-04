@@ -1,6 +1,7 @@
 //! vykey desktop GUI: application state and wiring between `vykey-core` and the
 //! Slint UI in `ui/`. The binary in `main.rs` only calls [`run`].
 
+mod browser;
 mod format;
 mod text;
 
@@ -106,6 +107,8 @@ struct App {
     /// Path of the database, opened again by the sync worker thread.
     db_path: Option<PathBuf>,
     sync: SyncState,
+    /// Browser extension server and pairing dialog.
+    browser: browser::BrowserState,
 }
 
 /// End of a fingerprint check on the unlock screen.
@@ -855,6 +858,20 @@ impl App {
         self.changed();
         self.update_list();
         self.update_detail();
+    }
+
+    /// Copies a login's username, password, site and 2FA secret as one
+    /// text. Built here, so the 2FA secret never reaches the UI.
+    fn copy_entry(&mut self, id: &str) {
+        let Some(text) = self
+            .entries
+            .iter()
+            .find(|e| e.id == id && e.kind == EntryKind::Login)
+            .map(format::login_summary)
+        else {
+            return;
+        };
+        self.copy(&text);
     }
 
     fn selected_entry(&self) -> Option<&Entry> {
@@ -2011,11 +2028,13 @@ pub fn create() -> Result<AppWindow, slint::PlatformError> {
             fp_round: 0,
             db_path,
             sync: SyncState::default(),
+            browser: browser::BrowserState::default(),
         });
     });
     ui.set_sync_public_server(PUBLIC_SERVER.unwrap_or("").into());
     ui.set_sync_public_host(PUBLIC_SERVER.map_or("", server_host).into());
     with_app(|app| {
+        app.init_browser();
         app.update_sync_ui();
         // Vault records (new vaults, renames) arrive even before an unlock.
         app.schedule_sync(Duration::ZERO);
@@ -2096,6 +2115,25 @@ pub fn create() -> Result<AppWindow, slint::PlatformError> {
             app.set_lock_timeout(index);
         })
     });
+    ui.on_set_browser(|on| {
+        with_app(|app| {
+            app.touch();
+            app.set_browser(on);
+        })
+    });
+    ui.on_set_browser_password(|on| {
+        with_app(|app| {
+            app.touch();
+            app.set_browser_password(on);
+        })
+    });
+    ui.on_forget_browser(|id| {
+        with_app(|app| {
+            app.touch();
+            app.forget_browser(&id);
+        })
+    });
+    ui.on_pair_answer(|accepted| with_app(|app| app.answer_pairing(accepted)));
     ui.on_set_fingerprint(|on| {
         with_app(|app| {
             app.touch();
@@ -2198,6 +2236,12 @@ pub fn create() -> Result<AppWindow, slint::PlatformError> {
         with_app(|app| {
             app.touch();
             app.confirm_delete_folder();
+        })
+    });
+    ui.on_copy_entry(|id| {
+        with_app(|app| {
+            app.touch();
+            app.copy_entry(&id);
         })
     });
     ui.on_toggle_favorite(|id| {

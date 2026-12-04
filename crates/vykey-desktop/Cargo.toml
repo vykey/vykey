@@ -24,6 +24,7 @@ vykey-core = { workspace = true, features = ["http"] }
 slint = { version = "1.19", default-features = false, features = ["std", "backend-winit", "renderer-software", "renderer-femtovg", "accessibility", "compat-1-2"] }
 sys-locale = "0.3.2"
 webbrowser = "1.2.7"
+vykey-bridge.workspace = true
 
 [build-dependencies]
 slint-build = "1.19"

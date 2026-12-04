@@ -272,6 +272,12 @@ component SettingRow inherits HorizontalLayout {
     }
 }
 
+// A browser paired with the vykey extension (see browser.rs).
+export struct BrowserClient {
+    id: string,
+    name: string,
+}
+
 component SectionTitle inherits Text {
     font-size: 11px;
     font-weight: 700;
@@ -309,6 +315,13 @@ export component SettingsMain inherits VerticalLayout {
     callback sync-now();
     callback sync-copy-token();
     callback sync-disconnect();
+
+    in property <bool> browser-enabled;
+    in property <[BrowserClient]> browser-clients;
+    callback set-browser(bool);
+    callback forget-browser(string);
+    in property <bool> browser-password;
+    callback set-browser-password(bool);
     // The disconnect button asks for a second click.
     property <bool> confirm-disconnect: false;
 
@@ -507,6 +520,64 @@ export component SettingsMain inherits VerticalLayout {
                             } else {
                                 root.confirm-disconnect = true;
                             }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Browser extension
+    VerticalLayout {
+        spacing: 8px;
+        max-width: 760px;
+
+        SectionTitle { text: @tr("BROWSER"); }
+
+        Card {
+            VerticalLayout {
+                SettingRow {
+                    title: @tr("Browser extension");
+                    hint: @tr("Fill passwords in Chrome, Firefox, Edge and Brave with the vykey extension");
+
+                    Switch {
+                        label: @tr("Browser extension");
+                        checked: root.browser-enabled;
+                        toggled(on) => { root.set-browser(on); }
+                    }
+                }
+
+                if root.browser-enabled: Divider { }
+
+                if root.browser-enabled: SettingRow {
+                    title: @tr("Unlock from the browser");
+                    hint: @tr("Allow typing the master password in the extension's toolbar popup. Off: unlock in vykey or with a fingerprint");
+
+                    Switch {
+                        label: @tr("Unlock from the browser");
+                        checked: root.browser-password;
+                        toggled(on) => { root.set-browser-password(on); }
+                    }
+                }
+
+                if root.browser-enabled && root.browser-clients.length == 0: Divider { }
+
+                if root.browser-enabled && root.browser-clients.length == 0: SettingRow {
+                    title: @tr("No browsers connected");
+                    hint: @tr("Install the extension and click “Connect” in it; vykey asks you to confirm");
+                }
+
+                for client in root.browser-enabled ? root.browser-clients : []: VerticalLayout {
+                    Divider { }
+                    SettingRow {
+                        title: client.name;
+                        hint: @tr("Connected: fills passwords of the open vault on matching sites");
+
+                        SecondaryButton {
+                            text: @tr("Disconnect");
+                            font-size: 13px;
+                            pad-y: 8px;
+                            clicked => { root.forget-browser(client.id); }
                         }
                     }
                 }
